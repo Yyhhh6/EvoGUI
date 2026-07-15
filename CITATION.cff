@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use EvoGUI in your research, please cite the paper and this software repository."
+title: "EvoGUI: An Evolution-Aware Benchmark for GUI State-Transition Understanding"
+type: software
+license: MIT
+repository-code: "https://github.com/Yyhhh6/EvoGUI"
+authors:
+  - family-names: Yang
+    given-names: Yaohan
+  - family-names: Shi
+    given-names: Minglei
+  - family-names: Zhang
+    given-names: Borui
+  - family-names: Zhou
+    given-names: Jie
+  - family-names: Lu
+    given-names: Jiwen

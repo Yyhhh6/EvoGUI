@@ -1,0 +1,285 @@
+# Model registry for the current EvoGUI runs.
+# Keep this scoped to Volcengine Ark / Doubao baselines and Qwen-family models.
+
+defaults:
+  max_image_side: 1024
+  max_output_tokens: 512
+  temperature: 0.0
+  request_timeout_s: 60
+  max_retries: 4
+  cache: true
+
+models:
+
+  # Volcengine Ark / Doubao API.
+  doubao-seed-2-0-lite-260428:
+    wrapper: src.models.ark_vl:ArkVLModel
+    api_env: ARK_API_KEY
+    deployment: doubao-seed-2-0-lite-260428
+    endpoint: https://ark.cn-beijing.volces.com/api/v3
+    max_image_side: 512
+    max_output_tokens: 2048
+    request_timeout_s: 180
+    rps: 2
+    cost_per_1k_in: 0.0
+    cost_per_1k_out: 0.0
+    extra_body:
+      thinking:
+        type: disabled
+    response_format:
+      type: json_schema
+      name: evogui_answer
+      schema:
+        type: object
+        additionalProperties: true
+      strict: false
+
+  doubao-seed-2-0-mini-260428:
+    wrapper: src.models.ark_vl:ArkVLModel
+    api_env: ARK_API_KEY
+    deployment: doubao-seed-2-0-mini-260428
+    endpoint: https://ark.cn-beijing.volces.com/api/v3
+    max_image_side: 512
+    max_output_tokens: 2048
+    request_timeout_s: 180
+    rps: 2
+    cost_per_1k_in: 0.0
+    cost_per_1k_out: 0.0
+    extra_body:
+      thinking:
+        type: disabled
+    response_format:
+      type: json_schema
+      name: evogui_answer
+      schema:
+        type: object
+        additionalProperties: true
+      strict: false
+
+  doubao-seed-2-0-pro-260215:
+    wrapper: src.models.ark_vl:ArkVLModel
+    api_env: ARK_API_KEY
+    deployment: doubao-seed-2-0-pro-260215
+    endpoint: https://ark.cn-beijing.volces.com/api/v3
+    max_image_side: 512
+    max_output_tokens: 2048
+    request_timeout_s: 180
+    rps: 2
+    cost_per_1k_in: 0.0
+    cost_per_1k_out: 0.0
+    extra_body:
+      thinking:
+        type: disabled
+    response_format:
+      type: json_schema
+      name: evogui_answer
+      schema:
+        type: object
+        additionalProperties: true
+      strict: false
+
+  # Qwen API.
+  qwen2.5-vl-72b:
+    wrapper: src.models.qwen_vl:QwenVLModel
+    api_env: DASHSCOPE_API_KEY
+    deployment: qwen2.5-vl-72b-instruct
+    rps: 5
+    cost_per_1k_in: 0.8
+    cost_per_1k_out: 2.4
+
+  # Qwen local OpenAI-compatible endpoints.
+  qwen2.5-vl-7b-local:
+    wrapper: src.models.qwen_vl:QwenVLModel
+    api_env: null
+    deployment: qwen2.5-vl-7b-instruct
+    endpoint: http://localhost:8000/v1
+    rps: 20
+    cost_per_1k_in: 0.0
+    cost_per_1k_out: 0.0
+
+  qwen3.6-local:
+    wrapper: src.models.qwen_vl:QwenVLModel
+    api_env: null
+    deployment: qwen3.6-35b-a3b
+    endpoint: http://localhost:8001/v1
+    max_image_side: 512
+    max_output_tokens: 512
+    request_timeout_s: 180
+    rps: 2
+    cost_per_1k_in: 0.0
+    cost_per_1k_out: 0.0
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+    response_format:
+      type: json_object
+
+  qwen3.6-local-thinking:
+    wrapper: src.models.qwen_vl:QwenVLModel
+    api_env: null
+    deployment: qwen3.6-35b-a3b
+    endpoint: http://localhost:8001/v1
+    max_image_side: 512
+    max_output_tokens: 1024
+    request_timeout_s: 240
+    rps: 2
+    cost_per_1k_in: 0.0
+    cost_per_1k_out: 0.0
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: true
+    response_format:
+      type: json_object
+
+  qwen3.6-27b-local:
+    wrapper: src.models.qwen_vl:QwenVLModel
+    api_env: null
+    deployment: qwen3.6-27b
+    endpoint: http://localhost:8002/v1
+    max_image_side: 512
+    max_output_tokens: 512
+    request_timeout_s: 180
+    rps: 2
+    cost_per_1k_in: 0.0
+    cost_per_1k_out: 0.0
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+    response_format:
+      type: json_object
+
+  qwen3.5-0.8b-local:
+    wrapper: src.models.qwen_vl:QwenVLModel
+    api_env: null
+    deployment: qwen3.5-0.8b
+    endpoint: http://localhost:8003/v1
+    max_image_side: 512
+    max_output_tokens: 512
+    request_timeout_s: 180
+    rps: 4
+    cost_per_1k_in: 0.0
+    cost_per_1k_out: 0.0
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+    response_format:
+      type: json_object
+
+  qwen3.5-2b-local:
+    wrapper: src.models.qwen_vl:QwenVLModel
+    api_env: null
+    deployment: qwen3.5-2b
+    endpoint: http://localhost:8003/v1
+    max_image_side: 512
+    max_output_tokens: 512
+    request_timeout_s: 180
+    rps: 4
+    cost_per_1k_in: 0.0
+    cost_per_1k_out: 0.0
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+    response_format:
+      type: json_object
+
+  qwen3.5-4b-local:
+    wrapper: src.models.qwen_vl:QwenVLModel
+    api_env: null
+    deployment: qwen3.5-4b
+    endpoint: http://localhost:8003/v1
+    max_image_side: 512
+    max_output_tokens: 512
+    request_timeout_s: 180
+    rps: 4
+    cost_per_1k_in: 0.0
+    cost_per_1k_out: 0.0
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+    response_format:
+      type: json_object
+
+  qwen3.5-9b-local:
+    wrapper: src.models.qwen_vl:QwenVLModel
+    api_env: null
+    deployment: qwen3.5-9b
+    endpoint: http://localhost:8003/v1
+    max_image_side: 512
+    max_output_tokens: 512
+    request_timeout_s: 180
+    rps: 4
+    cost_per_1k_in: 0.0
+    cost_per_1k_out: 0.0
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+    response_format:
+      type: json_object
+
+  qwen3.5-27b-local:
+    wrapper: src.models.qwen_vl:QwenVLModel
+    api_env: null
+    deployment: qwen3.5-27b
+    endpoint: http://localhost:8002/v1
+    max_image_side: 512
+    max_output_tokens: 512
+    request_timeout_s: 180
+    rps: 2
+    cost_per_1k_in: 0.0
+    cost_per_1k_out: 0.0
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+    response_format:
+      type: json_object
+
+  qwen3.5-35b-a3b-local:
+    wrapper: src.models.qwen_vl:QwenVLModel
+    api_env: null
+    deployment: qwen3.5-35b-a3b
+    endpoint: http://localhost:8003/v1
+    max_image_side: 512
+    max_output_tokens: 512
+    request_timeout_s: 180
+    rps: 2
+    cost_per_1k_in: 0.0
+    cost_per_1k_out: 0.0
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+    response_format:
+      type: json_object
+
+  qwen3.5-122b-a10b-local:
+    wrapper: src.models.qwen_vl:QwenVLModel
+    api_env: null
+    deployment: qwen3.5-122b-a10b
+    endpoint: http://localhost:8004/v1
+    max_image_side: 512
+    max_output_tokens: 512
+    request_timeout_s: 360
+    rps: 1
+    cost_per_1k_in: 0.0
+    cost_per_1k_out: 0.0
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+    response_format:
+      type: json_object
+
+  qwen3.5-397b-a17b-local:
+    wrapper: src.models.qwen_vl:QwenVLModel
+    api_env: null
+    deployment: qwen3.5-397b-a17b
+    endpoint: http://localhost:8005/v1
+    max_image_side: 512
+    max_output_tokens: 512
+    request_timeout_s: 600
+    rps: 1
+    cost_per_1k_in: 0.0
+    cost_per_1k_out: 0.0
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+    response_format:
+      type: json_object

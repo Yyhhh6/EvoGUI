@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.env
+.env.*
+
+# Local data and models are not part of the code artifact
+data/raw/
+data/processed/
+model/
+
+# Heavy generated outputs
+results/runs/*/predictions/
+results/runs/*/logs/
+results/runs/*/cache/
+results/offline_demo/
+results/latest
+*.tar.gz
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/

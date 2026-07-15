@@ -1,0 +1,69 @@
+{
+  "model": "openrouter-bytedance-ui-tars-1.5-7b",
+  "leaderboard": {
+    "model": "openrouter-bytedance-ui-tars-1.5-7b",
+    "split": "evogui_bench",
+    "max_image_side": "512",
+    "cache": "False",
+    "n_total": "3000",
+    "ordering_n": "1000",
+    "ordering_exact": "16.20",
+    "ordering_kendall": "16.59",
+    "action_n": "1000",
+    "action_joint": "49.30",
+    "action_top1": "52.20",
+    "transition_n": "1000",
+    "transition_acc": "63.40",
+    "transition_long_skip": "51.65",
+    "forward_inverse_gap": "-14.10"
+  },
+  "summary": {
+    "n_total": 3000,
+    "ordering": {
+      "n": 1000,
+      "exact_accuracy": 0.162,
+      "mean_kendall_tau": 0.1658666666666669
+    },
+    "action_prediction": {
+      "n": 1000,
+      "top1": 0.522,
+      "per_class_recall": {
+        "type": 0.16702819956616052,
+        "select": 0.01282051282051282,
+        "click": 0.9631236442516269
+      },
+      "value_required_n": 539,
+      "value_exact_match": 0.2077922077922078,
+      "value_substring": 0.274582560296846,
+      "joint_acc_value_required": 0.09090909090909091,
+      "action_only_acc": 0.9631236442516269,
+      "joint_top1": 0.493
+    },
+    "transition": {
+      "n": 1000,
+      "accuracy": 0.634,
+      "by_neg_kind": {
+        "long_skip": 0.5165165165165165,
+        "semantic_tempting": 0.5765765765765766,
+        "cross_traj": 0.8083832335329342
+      },
+      "by_variant": {
+        "pairwise": 0.634
+      }
+    },
+    "forward_inverse_gap": -0.14100000000000001,
+    "forward_inverse_gap_action_only": -0.11199999999999999,
+    "failure_distribution": {
+      "action_prediction": {
+        "other": 478
+      },
+      "ordering": {
+        "no_future_modeling": 838
+      },
+      "transition": {
+        "no_future_modeling": 161,
+        "other": 205
+      }
+    }
+  }
+}

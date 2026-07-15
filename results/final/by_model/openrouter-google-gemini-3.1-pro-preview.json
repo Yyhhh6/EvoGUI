@@ -1,0 +1,69 @@
+{
+  "model": "openrouter-google-gemini-3.1-pro-preview",
+  "leaderboard": {
+    "model": "openrouter-google-gemini-3.1-pro-preview",
+    "split": "evogui_bench",
+    "max_image_side": "512",
+    "cache": "False",
+    "n_total": "3000",
+    "ordering_n": "1000",
+    "ordering_exact": "2.80",
+    "ordering_kendall": "63.46",
+    "action_n": "1000",
+    "action_joint": "0.00",
+    "action_top1": "0.00",
+    "transition_n": "1000",
+    "transition_acc": "0.00",
+    "transition_long_skip": "0.00",
+    "forward_inverse_gap": "0.00"
+  },
+  "summary": {
+    "n_total": 3000,
+    "ordering": {
+      "n": 1000,
+      "exact_accuracy": 0.028,
+      "mean_kendall_tau": 0.6345679012345679
+    },
+    "action_prediction": {
+      "n": 1000,
+      "top1": 0.0,
+      "per_class_recall": {
+        "type": 0.0,
+        "select": 0.0,
+        "click": 0.0
+      },
+      "value_required_n": 539,
+      "value_exact_match": 0.0,
+      "value_substring": 0.0,
+      "joint_acc_value_required": 0.0,
+      "action_only_acc": 0.0,
+      "joint_top1": 0.0
+    },
+    "transition": {
+      "n": 1000,
+      "accuracy": 0.0,
+      "by_neg_kind": {
+        "semantic_tempting": 0.0,
+        "long_skip": 0.0,
+        "cross_traj": 0.0
+      },
+      "by_variant": {
+        "pairwise": 0.0
+      }
+    },
+    "forward_inverse_gap": 0.0,
+    "forward_inverse_gap_action_only": 0.0,
+    "failure_distribution": {
+      "action_prediction": {
+        "format_violation": 1000
+      },
+      "ordering": {
+        "no_future_modeling": 26,
+        "format_violation": 946
+      },
+      "transition": {
+        "format_violation": 1000
+      }
+    }
+  }
+}

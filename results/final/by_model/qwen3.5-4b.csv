@@ -1,0 +1,2 @@
+model,split,max_image_side,cache,n_total,ordering_n,ordering_exact,ordering_kendall,action_n,action_joint,action_top1,transition_n,transition_acc,transition_long_skip,forward_inverse_gap
+qwen3.5-4b,evogui_bench,1024,False,3000,1000,31.30,32.64,1000,52.70,59.70,1000,74.10,48.95,-21.40

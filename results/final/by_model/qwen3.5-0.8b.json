@@ -1,0 +1,69 @@
+{
+  "model": "qwen3.5-0.8b",
+  "leaderboard": {
+    "model": "qwen3.5-0.8b",
+    "split": "evogui_bench",
+    "max_image_side": "512",
+    "cache": "False",
+    "n_total": "3000",
+    "ordering_n": "1000",
+    "ordering_exact": "8.80",
+    "ordering_kendall": "1.59",
+    "action_n": "1000",
+    "action_joint": "47.00",
+    "action_top1": "49.70",
+    "transition_n": "1000",
+    "transition_acc": "60.60",
+    "transition_long_skip": "50.75",
+    "forward_inverse_gap": "-13.60"
+  },
+  "summary": {
+    "n_total": 3000,
+    "ordering": {
+      "n": 1000,
+      "exact_accuracy": 0.063,
+      "mean_kendall_tau": 0.01873333333333335
+    },
+    "action_prediction": {
+      "n": 1000,
+      "top1": 0.541,
+      "per_class_recall": {
+        "type": 0.2299349240780911,
+        "select": 0.11538461538461539,
+        "click": 0.9240780911062907
+      },
+      "value_required_n": 539,
+      "value_exact_match": 0.14656771799628943,
+      "value_substring": 0.18923933209647495,
+      "joint_acc_value_required": 0.11688311688311688,
+      "action_only_acc": 0.9240780911062907,
+      "joint_top1": 0.489
+    },
+    "transition": {
+      "n": 1000,
+      "accuracy": 0.627,
+      "by_neg_kind": {
+        "semantic_tempting": 0.6126126126126126,
+        "long_skip": 0.5075075075075075,
+        "cross_traj": 0.7604790419161677
+      },
+      "by_variant": {
+        "pairwise": 0.627
+      }
+    },
+    "forward_inverse_gap": -0.138,
+    "forward_inverse_gap_action_only": -0.08599999999999997,
+    "failure_distribution": {
+      "action_prediction": {
+        "other": 459
+      },
+      "ordering": {
+        "no_future_modeling": 937
+      },
+      "transition": {
+        "other": 209,
+        "no_future_modeling": 164
+      }
+    }
+  }
+}

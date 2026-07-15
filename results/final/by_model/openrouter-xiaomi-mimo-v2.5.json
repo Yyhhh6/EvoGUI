@@ -1,0 +1,69 @@
+{
+  "model": "openrouter-xiaomi-mimo-v2.5",
+  "leaderboard": {
+    "model": "openrouter-xiaomi-mimo-v2.5",
+    "split": "evogui_bench",
+    "max_image_side": "512",
+    "cache": "False",
+    "n_total": "3000",
+    "ordering_n": "1000",
+    "ordering_exact": "34.20",
+    "ordering_kendall": "35.61",
+    "action_n": "1000",
+    "action_joint": "54.50",
+    "action_top1": "59.80",
+    "transition_n": "1000",
+    "transition_acc": "76.10",
+    "transition_long_skip": "55.26",
+    "forward_inverse_gap": "-21.60"
+  },
+  "summary": {
+    "n_total": 3000,
+    "ordering": {
+      "n": 1000,
+      "exact_accuracy": 0.342,
+      "mean_kendall_tau": 0.3561333333333332
+    },
+    "action_prediction": {
+      "n": 1000,
+      "top1": 0.598,
+      "per_class_recall": {
+        "select": 0.2692307692307692,
+        "type": 0.3318872017353579,
+        "click": 0.9197396963123644
+      },
+      "value_required_n": 539,
+      "value_exact_match": 0.2300556586270872,
+      "value_substring": 0.2560296846011132,
+      "joint_acc_value_required": 0.22448979591836735,
+      "action_only_acc": 0.9197396963123644,
+      "joint_top1": 0.545
+    },
+    "transition": {
+      "n": 1000,
+      "accuracy": 0.761,
+      "by_neg_kind": {
+        "long_skip": 0.5525525525525525,
+        "semantic_tempting": 0.7597597597597597,
+        "cross_traj": 0.9700598802395209
+      },
+      "by_variant": {
+        "pairwise": 0.761
+      }
+    },
+    "forward_inverse_gap": -0.21599999999999997,
+    "forward_inverse_gap_action_only": -0.16300000000000003,
+    "failure_distribution": {
+      "action_prediction": {
+        "other": 402
+      },
+      "ordering": {
+        "no_future_modeling": 658
+      },
+      "transition": {
+        "no_future_modeling": 149,
+        "other": 90
+      }
+    }
+  }
+}

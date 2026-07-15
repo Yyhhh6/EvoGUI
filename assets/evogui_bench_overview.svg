@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-labelledby="title desc">
+  <title id="title">EvoGUI-Bench overview</title>
+  <desc id="desc">GUI trajectories are transformed into screenshot ordering, inverse action prediction, and one-step transition discrimination tasks.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f9ff"/>
+      <stop offset="1" stop-color="#eef8f4"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#526079"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#18212f" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="470" rx="28" fill="url(#bg)"/>
+  <text x="60" y="58" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#18212f">From GUI trajectories to evolution-aware diagnostics</text>
+  <text x="60" y="88" font-family="Arial, sans-serif" font-size="16" fill="#667085">Mind2Web + WebLINX logged states and actions</text>
+
+  <g filter="url(#shadow)">
+    <rect x="55" y="130" width="290" height="270" rx="20" fill="#fff"/>
+    <text x="82" y="170" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18212f">GUI trajectory</text>
+    <g font-family="Arial, sans-serif" font-size="13" fill="#526079">
+      <rect x="82" y="198" width="78" height="105" rx="9" fill="#edf1ff" stroke="#5271ff"/>
+      <rect x="188" y="198" width="78" height="105" rx="9" fill="#eaf8f2" stroke="#20a47a"/>
+      <rect x="82" y="215" width="78" height="15" rx="4" fill="#5271ff" opacity=".8"/>
+      <rect x="188" y="215" width="78" height="15" rx="4" fill="#20a47a" opacity=".8"/>
+      <rect x="95" y="250" width="52" height="12" rx="4" fill="#fff"/>
+      <rect x="201" y="250" width="52" height="12" rx="4" fill="#fff"/>
+      <path d="M164 250 H181" stroke="#526079" stroke-width="2" marker-end="url(#arrow)"/>
+      <text x="89" y="327">state s<tspan baseline-shift="sub">t</tspan></text>
+      <text x="193" y="327">state s<tspan baseline-shift="sub">t+1</tspan></text>
+      <rect x="82" y="350" width="184" height="30" rx="8" fill="#f7f8fb"/>
+      <text x="98" y="370">action a<tspan baseline-shift="sub">t</tspan> connects states</text>
+    </g>
+  </g>
+
+  <path d="M365 265 H430" stroke="#526079" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)" font-family="Arial, sans-serif">
+    <rect x="455" y="125" width="690" height="82" rx="18" fill="#fff"/>
+    <circle cx="500" cy="166" r="24" fill="#5271ff"/>
+    <text x="500" y="172" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">T1</text>
+    <text x="540" y="158" font-size="18" font-weight="700" fill="#18212f">Screenshot ordering</text>
+    <text x="540" y="182" font-size="14" fill="#667085">Shuffled states → chronological permutation</text>
+
+    <rect x="455" y="225" width="690" height="82" rx="18" fill="#fff"/>
+    <circle cx="500" cy="266" r="24" fill="#20a47a"/>
+    <text x="500" y="272" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">T2</text>
+    <text x="540" y="258" font-size="18" font-weight="700" fill="#18212f">Inverse action prediction</text>
+    <text x="540" y="282" font-size="14" fill="#667085">Before + after states → action and value</text>
+
+    <rect x="455" y="325" width="690" height="82" rx="18" fill="#fff"/>
+    <circle cx="500" cy="366" r="24" fill="#ef8354"/>
+    <text x="500" y="372" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">T3</text>
+    <text x="540" y="358" font-size="18" font-weight="700" fill="#18212f">One-step transition discrimination</text>
+    <text x="540" y="382" font-size="14" fill="#667085">Current state + candidates → logged successor</text>
+  </g>
+</svg>

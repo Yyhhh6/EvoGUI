@@ -1,0 +1,106 @@
+# Task construction config.
+# Used by scripts/build_evogui_bench.py.
+
+sources:
+  primary: mind2web        # Main source: osunlp/Multimodal-Mind2Web (HF parquet).
+  secondary: weblinx       # WebLINX (ICML'24) adds longer trajectories and domain diversity.
+  tertiary: aitw           # Reserved cross-domain slice, not used in the paper split.
+  # Runtime data is stored under the project-local data directory by default.
+  # Override paths through EVOGUI_DATA_ROOT or this config when needed.
+  raw_dirs:
+    mind2web: data/raw/mind2web
+    weblinx: data/raw/weblinx
+    aitw: data/raw/aitw
+    gui_odyssey: data/raw/gui_odyssey
+  screenshot_dirs:
+    mind2web: data/screenshots/mind2web
+    # WebLINX PNGs already live next to the replay.json so no extra
+    # materialization step is needed.
+    weblinx: data/raw/weblinx/demonstrations
+  # Use train to build dev; reserve held-out websites for future test sets.
+  mind2web_default_splits: ["train"]
+  # WebLINX splits we want to draw from. The downloader pulls train + valid +
+  # test_iid by default. Setting this to null pulls everything that's on disk.
+  weblinx_default_splits: ["train", "valid", "test_iid"]
+
+# Action vocabulary.
+# Day 1 finding: Mind2Web public release contains only CLICK / TYPE / SELECT /
+# HOVER / ENTER. We map HOVER → click and ENTER → submit (rare). Vocab kept
+# minimal and honest. T2 grades both the action class and required value.
+action_vocab:
+  - click
+  - type
+  - select
+
+# ─────────────── T1 Ordering ───────────────
+ordering:
+  out_dir: data/tasks/ordering
+  splits:
+    dev: 300
+    test: 500
+  k_per_instance: [3, 4, 5]    # mix of difficulties
+  min_traj_len: 5
+  step_spacing: even           # even | adjacent | random
+  reject_blank_screens: true
+  seed: 0
+
+# ─────────────── T2 Action prediction (inverse) ───────────────
+action_prediction:
+  out_dir: data/tasks/action_prediction
+  splits:
+    dev: 300
+    test: 500
+  with_argument: false         # set true to also predict click coord / typed text
+  reject_blank_screens: true
+  reject_action_classes: []    # e.g. ["other"] to drop noisy classes
+  seed: 0
+
+# ─────────────── T3 Impossible transition (forward) ───────────────
+transition:
+  out_dir: data/tasks/transition
+  splits:
+    dev: 300
+    test: 500
+  variants:
+    - pairwise   # 2-AFC: (s_t, s_pos, s_neg)
+    - one_of_n   # N=4 candidates, one positive
+  one_of_n_size: 4
+
+  # Negative mining ratios (must sum to 1).
+  negatives:
+    cross_traj: 0.30
+    long_skip: 0.30
+    semantic_tempting: 0.40
+  long_skip_min_k: 3
+  long_skip_max_k: 8
+
+  # Visual similarity band for "semantically tempting" negatives.
+  # Same domain/app + CLIP cos in [low, high] (avoids near-duplicates and
+  # obviously-different screens).
+  semantic:
+    same_domain_required: true
+    clip_cos_low: 0.55
+    clip_cos_high: 0.85
+
+  seed: 0
+
+# ─────────────── Common eval defaults ───────────────
+eval:
+  # Runtime outputs default to EvoGUI/results/runs/<run>/ (see EVOGUI_RESULTS_RUN).
+  predictions_dir: results/runs/default/predictions
+  metrics_dir: results/runs/default/metrics
+  cache_dir: results/runs/default/cache
+
+  # Long-horizon study reuses transition long-skip negatives; we report
+  # accuracy stratified by k.
+  long_horizon_ks: [1, 2, 3, 5, 8]
+
+  # Reflection ablation: 2-stage prompt.
+  reflection:
+    enabled_for: [transition, action_prediction]
+    template_id: are_you_sure_v1
+
+  # Memory ablation: prepend last N screens.
+  memory:
+    enabled_for: [transition, action_prediction, ordering]
+    history_lengths: [0, 1, 2, 3]
