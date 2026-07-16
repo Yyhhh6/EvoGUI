@@ -1,5 +1,9 @@
 # EvoGUI: An Evolution-Aware Benchmark for GUI State-Transition Understanding
 
+<p align="center">
+  <img src="assets/evogui_logo.png" alt="EvoGUI logo" width="420">
+</p>
+
 Research code for **EvoGUI-Bench**, a diagnostic benchmark that tests whether
 vision-language models understand how graphical user interfaces evolve across
 user actions.
@@ -14,7 +18,9 @@ Understanding* — under review in the May 2026 ACL Rolling Review cycle.
 **Authors:** Yaohan Yang, Minglei Shi, Borui Zhang, Jie Zhou, Jiwen Lu —
 Tsinghua University
 
-![EvoGUI-Bench overview](assets/evogui_bench_overview.svg)
+[![EvoGUI-Bench method overview](assets/evogui_method.png)](assets/evogui_method.pdf)
+
+<p align="center"><em>Overview of EvoGUI-Bench. Click the figure to open the original PDF.</em></p>
 
 ## Overview
 
