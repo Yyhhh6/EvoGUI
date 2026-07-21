@@ -41,7 +41,7 @@ machine-readable identifier **`evogui_bench`**.
 
 The smoke test uses generated screenshots and a deterministic `FakeVLM`. It
 does not download datasets, load model weights, call an API, or reproduce paper
-scores.
+scores. Run the commands below from the repository root.
 
 ```bash
 python -m venv .venv
